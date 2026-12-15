@@ -20,13 +20,13 @@ type AnagenFunnel = "anagen3";
 export function AnagenBundleLink({ packs, className, children, funnel, ariaLabel }: {
   packs: number; className: string; children: ReactNode; funnel?: AnagenFunnel; ariaLabel?: string;
 }) {
-  return <a className={className} href="#order-form" aria-label={ariaLabel} onClick={() => {
-    window.dispatchEvent(new CustomEvent("renova-anagen-package", { detail: packs }));
-    if (funnel) recordPackageSelection(packs);
-  }}>{children}</a>;
+  return <a className={className} href="#order-form" aria-label={ariaLabel}
+    onClick={() => selectAnagenPackage(packs, funnel)}>{children}</a>;
 }
 
-function recordPackageSelection(packs: number) {
+export function selectAnagenPackage(packs: number, funnel?: AnagenFunnel) {
+  window.dispatchEvent(new CustomEvent("renova-anagen-package", { detail: packs }));
+  if (!funnel) return;
   const offer = ANAGEN.bundles.find((item) => item.packs === packs);
   if (!offer) return;
   try { trackAnagen3("AnagenPackageSelected", { num_items: packs, value: offer.totalKobo / 100 }); } catch { /* Analytics is optional. */ }
@@ -154,7 +154,11 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
   </section>;
 
   return <div className={styles.orderCard} data-anagen-funnel={funnel}>
-    <header className={styles.sectionIntro}>{!funnel && <p className={styles.eyebrow}>Your Anagen, on its way</p>}<h2>Where should we deliver?</h2><p>{funnel ? "Enter the details Renova should use to confirm your delivery." : "Free doorstep delivery. Pay only when your order arrives."}</p></header>
+    <header className={styles.sectionIntro}>
+      {!funnel && <p className={styles.eyebrow}>Your Anagen, on its way</p>}
+      <h2>Where should we deliver?</h2>
+      <p>{funnel ? `${bundle.label} · ${money(bundle.totalKobo)} · Free delivery` : "Free doorstep delivery. Pay only when your order arrives."}</p>
+    </header>
     {stock === null ? <p className={styles.formNotice} role="status">Ordering is temporarily unavailable. Please contact Renova for help.</p> : typeof stock === "number" && stock < 1 ? <p className={styles.formNotice} role="status">Anagen is currently unavailable. Please check back or contact Renova.</p> : null}
     <form onSubmit={submit} onFocus={beginCheckout} className={styles.form} onInvalid={funnel ? (event) => {
       if (invalidReported.current) return;
@@ -189,8 +193,7 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
         <label htmlFor="anagen-quantity">Choose your package <span>*</span><select id="anagen-quantity" name="quantity" value={quantity} onChange={(event) => {
           const packs = Number(event.target.value);
           setQuantity(packs);
-          if (funnel) recordPackageSelection(packs);
-          window.dispatchEvent(new CustomEvent("renova-anagen-package", { detail: packs }));
+          selectAnagenPackage(packs, funnel);
         }}>{ANAGEN.bundles.map((offer) => <option key={offer.packs} value={offer.packs} disabled={typeof stock === "number" && stock < offer.packs}>{offer.label} — {money(offer.totalKobo)}{offer.savingKobo ? ` (save ${money(offer.savingKobo)})` : ""}</option>)}</select></label>
         <fieldset className={styles.availability} data-availability={funnel}><legend>When will you be available to receive it? <span>*</span></legend><div><label><input type="radio" name="availabilityDay" value="Today" required /><span>Today</span></label><label><input type="radio" name="availabilityDay" value="Tomorrow" required /><span>Tomorrow</span></label></div></fieldset>
         <p className={styles.fieldHint}>Your availability helps us arrange delivery. Our team will confirm your delivery time.</p>

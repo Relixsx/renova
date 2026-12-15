@@ -117,18 +117,23 @@ test('native production Anagen 3 serves an independent page with the shared chec
   assert.match(hero, /<img(?=[^>]*\bloading="eager")(?=[^>]*\bfetchpriority="high")(?=[^>]*\bsrcset=)/i);
   assert.ok(hero.includes(`href="${heroComparison}"`), "The hero comparison links to the original");
   assert.match(hero, /<span>Before<\/span>[\s\S]*<span>After<\/span>/);
-  const routine = html.match(/<section[^>]*aria-labelledby="use-heading"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.match(routine, /<img\b[^>]*\ssrc="\/anagen3\/previews\/photo-07-/);
-  assert.doesNotMatch(html, /application illustration|\/anagen3\/application-\d+\.webp/i);
+  assert.match(hero, /id="packages"[\s\S]*id="anagen3-primary"/);
+  assert.deepEqual([...hero.matchAll(/<input(?=[^>]*name="anagen-package")[^>]*value="(\d+)"/g)].map(([, packs]) => packs), ['1', '2', '3']);
+  for (const text of ['₦11,200', '₦20,400', '₦28,600', 'Free delivery', 'Pay on delivery']) assert.ok(hero.includes(text), text);
+  assert.doesNotMatch(html, /application illustration|\/anagen3\/(?:previews\/)?(?:application-\d+|concern-)/i);
   const gallery = html.match(/<section id="customer-photos"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
   const photoSources = [...gallery.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map(([, src]) => src);
-  const menFirst = [1, 7, 2, 3, 4, 5, 6, 8, 9].map(number => `/anagen/customer-gallery/photo-${String(number).padStart(2, "0")}.webp`);
-  assert.equal(photoSources.length, 12);
-  menFirst.forEach((original, index) => assert.ok(pathsFor(original).includes(photoSources[index])));
-  const originalPaths = [...menFirst, "/anagen/hair1.jpg", "/anagen/hair2.jpg", "/anagen/hair3.jpg"];
-  assert.doesNotMatch(gallery, /<details\b/, "All comparisons are visible without expanding the gallery");
+  const galleryPaths = [7, 4, 2, 3, 5, 6, 8, 9].map(number => `/anagen/customer-gallery/photo-${String(number).padStart(2, "0")}.webp`);
+  assert.equal(photoSources.length, 11);
+  galleryPaths.forEach((original, index) => assert.ok(pathsFor(original).includes(photoSources[index])));
+  const originalPaths = [...galleryPaths, "/anagen/hair1.jpg", "/anagen/hair2.jpg", "/anagen/hair3.jpg"];
+  const [featured, expanded] = gallery.split("<details");
+  assert.equal((featured.match(/<img\b/g) || []).length, 2);
+  assert.equal((expanded.match(/<img\b/g) || []).length, 9);
+  assert.equal((gallery.match(/loading="lazy"/g) || []).length, 11);
+  assert.ok(!gallery.includes(heroComparison), "The opening comparison is not repeated");
   assert.deepEqual([...gallery.matchAll(/<a href="(\/anagen\/[^"]+)"/g)].map(([, href]) => href), originalPaths);
-  for (const original of originalPaths) assert.equal((await server.fetch(original)).status, 200, original);
+  for (const original of [heroComparison, ...originalPaths]) assert.equal((await server.fetch(original)).status, 200, original);
   const testimonials = html.match(/<section id="customer-testimonials"[^>]*>[\s\S]*?<\/section>/);
   assert.ok(testimonials, "Customer testimonials are rendered on Anagen 3");
   assert.match(html.slice(testimonials.index + testimonials[0].length), /^\s*<section id="order-form"/);
@@ -143,7 +148,7 @@ test('native production Anagen 3 serves an independent page with the shared chec
    assert.match(original.headers.get('content-type'), /image\/png/);
   }
   assert.ok(hero.includes('href="#customer-testimonials"'), "The first screen links to the testimonials");
-  assert.ok((html.match(/href="#order-form"/g) || []).length >= 7, "The order form is reachable from throughout the funnel");
+  assert.ok((html.match(/href="#order-form"/g) || []).length >= 2, "Customers can order from the header and package selector");
   assert.doesNotMatch(html, /choicemartng\.com|shopibesta\.com/);
   assert.match(html, /<select(?=[^>]*id="anagen-lga")(?![^>]*required)[^>]*>/);
   for (const asset of ['pack-540.webp', 'pack-860.webp', 'concern-edges.webp', 'concern-breakage.webp', 'concern-scalp.webp', 'blend.webp', 'sachets.webp', 'pouch.webp']) {
@@ -160,7 +165,7 @@ test('native production Anagen 3 serves an independent page with the shared chec
   const stylesheets = [...html.matchAll(/<link(?=[^>]*rel="stylesheet")[^>]*href="([^"]+)"[^>]*>/g)];
   let css = '';
   for (const [, path] of stylesheets) css += await (await server.fetch(path)).text();
-  assert.ok(css.includes('--electric-lime'));
+  assert.ok(css.includes('--blue:') && css.includes('--action:'));
   assert.doesNotMatch(css, /\.site-header\b|\.admin-shell\b/);
   for (const [path, selector] of [['/about', '.site-header'], ['/checkout', '.checkout-shell'], ['/admin/login', '.admin-access']]) {
    const response = await server.fetch(path);
