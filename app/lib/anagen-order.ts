@@ -1,6 +1,6 @@
 import { getAllStates, getLGAsByState } from "ng-geo-data";
 import { ANAGEN } from "./anagen-offer.mjs";
-import { CHECKOUT_WHATSAPP_NOTICE_VERSION, checkoutWhatsAppConsent } from "./checkout-whatsapp";
+import { ANAGEN_WHATSAPP_NOTICE_VERSION, CHECKOUT_WHATSAPP_NOTICE_VERSION, checkoutWhatsAppConsent } from "./checkout-whatsapp";
 import { phoneForWhatsApp } from "./whatsapp-message";
 
 export class AnagenOrderError extends Error {
@@ -51,12 +51,15 @@ export function validateAnagenOrder(input: unknown) {
   const stateCode = text(fields.stateCode, "state", 2).toUpperCase();
   const state = getAllStates().find((item) => item.code === stateCode);
   if (!state) throw new AnagenOrderError("Select your delivery state.");
-  const availabilityDay = text(fields.availabilityDay, "delivery availability", 8);
-  if (!["Today", "Tomorrow"].includes(availabilityDay)) throw new AnagenOrderError("Choose when you will be available to receive the order.");
+  const simplified = payload.whatsappNoticeVersion === ANAGEN_WHATSAPP_NOTICE_VERSION;
+  const availabilityDay = text(fields.availabilityDay, "delivery availability", 8, !simplified);
+  if (availabilityDay && !["Today", "Tomorrow"].includes(availabilityDay)) throw new AnagenOrderError("Choose when you will be available to receive the order.");
+  const deliveryPhone = phone(fields.phone, "delivery phone number");
+  const suppliedWhatsAppPhone = phone(fields.whatsappPhone, "WhatsApp number", simplified);
   const details = {
     fullName: text(fields.fullName, "full name", 120), email,
-    phone: phone(fields.phone, "delivery phone number"),
-    whatsappPhone: phone(fields.whatsappPhone, "WhatsApp number"),
+    phone: deliveryPhone,
+    whatsappPhone: suppliedWhatsAppPhone || deliveryPhone,
     alternativePhone: phone(fields.alternativePhone, "alternative phone number", true),
     streetAddress: text(fields.streetAddress, "delivery address", 600),
     // The compact form includes town/city in the full address. Continue accepting
@@ -71,7 +74,7 @@ export function validateAnagenOrder(input: unknown) {
   let consent;
   try {
     consent = checkoutWhatsAppConsent(undefined, details.phone, { phone: details.whatsappPhone, noticeVersion: payload.whatsappNoticeVersion });
-  } catch { throw new AnagenOrderError("Review the WhatsApp order update notice and enter your WhatsApp number."); }
-  if (payload.whatsappNoticeVersion !== CHECKOUT_WHATSAPP_NOTICE_VERSION) throw new AnagenOrderError("Refresh the page to review your order update details.", 409);
+  } catch { throw new AnagenOrderError("Review the WhatsApp order update notice and check your phone number."); }
+  if (!simplified && payload.whatsappNoticeVersion !== CHECKOUT_WHATSAPP_NOTICE_VERSION) throw new AnagenOrderError("Refresh the page to review your order update details.", 409);
   return { key: key.toLowerCase(), bundle, details, consent, funnel, campaign: payload.campaign };
 }

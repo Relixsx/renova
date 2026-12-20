@@ -3,7 +3,8 @@ import { phoneForWhatsApp } from "./whatsapp-message";
 // Increment when the checkout request/disclosure changes. Old, explicitly
 // consented orders keep their original source and continue to work.
 export const CHECKOUT_WHATSAPP_NOTICE_VERSION = "checkout-v3";
-const SUPPORTED_CHECKOUT_NOTICES = ["checkout-v2", CHECKOUT_WHATSAPP_NOTICE_VERSION];
+export const ANAGEN_WHATSAPP_NOTICE_VERSION = "anagen-checkout-v1";
+const SUPPORTED_CHECKOUT_NOTICES = ["checkout-v2", CHECKOUT_WHATSAPP_NOTICE_VERSION, ANAGEN_WHATSAPP_NOTICE_VERSION];
 export const CHECKOUT_WHATSAPP_SOURCES = ["checkout-v1", ...SUPPORTED_CHECKOUT_NOTICES];
 
 export function checkoutWhatsAppConsent(legacyOptIn: unknown, deliveryPhone: string, request?: unknown) {

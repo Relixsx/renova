@@ -44,9 +44,9 @@ test('native production Gold and Electric Lime pages keep their URLs, shared ord
   assert.ok(productData,`${path}: product structured data is present`);
   assert.equal(productData.offers.url,`https://shoprenova.com.ng${path}`);
   assert.equal(productData.sku,'REN-ANAGEN-10G');
-  for(const text of ['id="order-form"','name="whatsappPhone"','name="availabilityDay"','₦11,200','₦19,500','₦26,000','TODAY /','24-HOUR DELIVERY','subject to address &amp; dispatch confirmation'])assert.ok(html.includes(text),text);
+  for(const text of ['id="order-form"','name="whatsappPhone"','₦11,200','₦19,500','₦26,000','TODAY /','24-HOUR DELIVERY','subject to address &amp; dispatch confirmation'])assert.ok(html.includes(text),text);
   if(theme==='lime')assert.ok(html.includes('1–2 working days'),'Electric Lime delivery note');
-  assert.doesNotMatch(html,/name="(?:alternativePhone|cityTown)"/);
+  assert.doesNotMatch(html,/name="(?:alternativePhone|cityTown|email|availabilityDay)"/);
   assert.match(html,/<select(?=[^>]*id="anagen-lga")(?![^>]*required)[^>]*>/);
   assert.ok(html.includes('id="anagen-comparisons"'));
   assert.ok(html.includes('Previous photo') && html.includes('Next photo'));
@@ -102,8 +102,8 @@ test('native production Anagen 3 serves an independent page with the shared chec
    'Before &amp; after photos', 'Photos shared by Anagen’s supplier', 'What comes with your order',
    '₦11,200', '₦19,500', '₦26,000', 'Save ₦2,900', 'Save ₦7,600',
    'name="fullName"', 'name="phone"', 'name="whatsappPhone"', 'name="streetAddress"',
-   'name="stateCode"', 'name="availabilityDay"', 'name="commitment"', 'data-anagen-funnel="anagen3"',
-   'Use my delivery number for WhatsApp', 'Place my order — pay on delivery',
+   'name="stateCode"',  'name="commitment"', 'data-anagen-funnel="anagen3"',
+   'Leave blank to use your delivery number for WhatsApp updates.', 'data-anagen-whatsapp-support', 'Place my order — pay on delivery',
   ]) assert.ok(html.includes(text), text);
   const hero = html.match(/<section[^>]*aria-labelledby="anagen3-heading"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
   const heroSources = [...hero.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map(([, src]) => src);

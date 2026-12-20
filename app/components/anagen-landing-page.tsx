@@ -103,7 +103,7 @@ export function AnagenLandingPage({ variant, path }: { variant: "gold" | "lime";
 
 
     {showSupportingSections && (
-      <section className={`${styles.section} ${styles.narrow}`}><div className={styles.deliveryNotice}><Icon name="truck" /><div><h2>A quick delivery note.</h2><p>We offer <strong>same-day delivery in state capitals</strong>, free doorstep delivery nationwide and payment on delivery. Please place an order when you are ready to receive and pay for it.</p><div><span><strong>Lagos:</strong> 1–2 working days</span><span><strong>Outside Lagos:</strong> 1–2 working days</span></div><small>Your selected availability helps our team arrange delivery. We will confirm the delivery time with you.</small></div></div></section>
+      <section className={`${styles.section} ${styles.narrow}`}><div className={styles.deliveryNotice}><Icon name="truck" /><div><h2>A quick delivery note.</h2><p>We offer <strong>same-day delivery in state capitals</strong>, free doorstep delivery nationwide and payment on delivery. Please place an order when you are ready to receive and pay for it.</p><div><span><strong>Lagos:</strong> 1–2 working days</span><span><strong>Outside Lagos:</strong> 1–2 working days</span></div><small>Our team will contact you to arrange delivery.</small></div></div></section>
     )}
 
     <section id="order-form" className={`${styles.section} ${styles.narrow} ${styles.orderSection}`}><AnagenOrderForm supportPhone={supportPhone} states={anagenStates} /></section>

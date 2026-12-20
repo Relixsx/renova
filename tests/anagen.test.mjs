@@ -299,15 +299,14 @@ test("Anagen setup is additive, rolls back a failed insert, and rejects an unrel
   assert.throws(() => validateAnagenDatabaseUrl("postgresql://avnadmin:TEST_ONLY@pg-1c5cf951-renova.f.aivencloud.com:15591/defaultdb"),/verified Aiven store/);
 });
 
-test("Anagen form renders a separate WhatsApp field, optional email and all Nigerian states without friend tracking", async () => {
+test("Anagen form renders optional WhatsApp, simplified fields and all Nigerian states without friend tracking", async () => {
   const html = renderToStaticMarkup(React.createElement(AnagenOrderForm, { stock: 50, supportPhone: "2348000000000", states: anagenStates }));
-  assert.match(html, /<input(?=[^>]*name="whatsappPhone")(?=[^>]*required)[^>]*>/); assert.match(html, /name="email"/);
+  assert.match(html, /<input(?=[^>]*name="whatsappPhone")(?![^>]*required)[^>]*>/); assert.doesNotMatch(html, /name="email"/);
   assert.doesNotMatch(html, /<input(?=[^>]*name="email")(?=[^>]*required)[^>]*>/); assert.doesNotMatch(html, /Reply STOP/);
   assert.doesNotMatch(html, /name="(?:alternativePhone|cityTown)"/);
   assert.doesNotMatch(html, /<select(?=[^>]*name="lga")(?=[^>]*required)[^>]*>/);
-  assert.match(html, /<input(?=[^>]*name="availabilityDay")(?=[^>]*required)(?=[^>]*value="Today")[^>]*>/);
-  assert.match(html, /<input(?=[^>]*name="availabilityDay")(?=[^>]*required)(?=[^>]*value="Tomorrow")[^>]*>/);
-  assert.match(html, /Include your town or city here/); assert.match(html, /Use delivery number/);
+  assert.doesNotMatch(html, /name="availabilityDay"/);
+  assert.match(html, /Include your town or city here/); assert.match(html, /Leave blank to use your delivery number/); assert.match(html, /data-anagen-whatsapp-support/); assert.doesNotMatch(html, /Have a question before ordering/);
   assert.match(html, /FCT — Abuja/); assert.match(html, /value="LA"/); assert.match(html, /value="ZA"/);
   assert.match(html, /₦11,200/); assert.match(html, /₦19,500/); assert.match(html, /₦26,000/);
   assert.match(html, /wa\.me\/2348000000000/); assert.doesNotMatch(html, /2347032161983|1023272507453983|process_order\.php/);
@@ -321,4 +320,20 @@ test("Anagen sachet promo offers use exact authoritative prices and regular-pric
     ["1 sachet", 1120000, 1650000, 530000], ["2 sachets", 1950000, 2240000, 290000], ["3 sachets", 2600000, 3360000, 760000],
   ]);
   for (const b of ANAGEN.bundles) assert.equal(b.regularKobo - b.totalKobo, b.savingKobo);
+});
+
+
+test("simplified Anagen checkout accepts no email, delivery day, LGA or WhatsApp number and uses delivery phone for updates", async () => {
+  const value = payload({ funnel: "anagen3", whatsappNoticeVersion: "anagen-checkout-v1" });
+  for (const field of ["email", "availabilityDay", "lga", "whatsappPhone", "alternativePhone", "cityTown"]) delete value.details[field];
+  assert.equal((await route.POST(request(value))).status, 201);
+  const [order] = await anagenOrders();
+  assert.equal(order.customerEmail, ""); assert.equal(order.whatsappPhone, order.customerPhone);
+  assert.equal(order.whatsappConsentSource, "anagen-checkout-v1");
+  const address = JSON.parse(order.addressJson);
+  assert.equal(address.availabilityDay, ""); assert.equal(address.lga, "");
+  assert.equal(graph().length, 1); assert.equal(graph()[0].body.to, order.customerPhone);
+  assert.equal(owner().length, 1);
+  const retry = { ...value, details: { ...value.details, whatsappPhone: "", lga: "", availabilityDay: "", email: "" } };
+  assert.equal((await route.POST(request(retry))).status, 200); assert.equal(graph().length, 1);
 });

@@ -279,3 +279,9 @@
 .announcement small { max-width: 460px; margin: 6px auto 0; color: #fff; font-size: 12px; line-height: 1.45; font-weight: 500; }
 @media (max-width: 700px) { .announcement { gap: 11px; padding: 13px 16px; } .announcement small { font-size: 11px; } }
 @media (max-width: 350px) { .announcement { gap: 9px; padding: 12px; } .announcement > svg { width: 26px; height: 26px; flex-basis: 26px; } .announcement strong { font-size: 10px; column-gap: 7px; } .announcement .deliveryHeadline { font-size: 20px; } .announcement small { font-size: 10px; } }
+
+/* Support remains available without competing with the checkout button. */
+.floatingWhatsApp { position: fixed; z-index: 40; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #128c4a; border: 2px solid #fff; box-shadow: 0 4px 18px #0003; text-decoration: none; }
+.floatingWhatsApp:hover { background: #087c3d; color: #fff; }
+.floatingWhatsApp:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+@media (max-width: 850px) { .floatingWhatsApp { right: max(10px, env(safe-area-inset-right)); bottom: calc(80px + env(safe-area-inset-bottom)); width: 46px; height: 46px; } .floatingWhatsApp svg { width: 26px; height: 26px; } }
