@@ -11,6 +11,11 @@
   background: #fff;
   font: 400 18px/1.5 var(--sans);
 }
+/* Keep the text-selection highlight on this campaign consistent with its green theme. */
+.page::selection, .page *::selection {
+  background-color: #28610f;
+  color: #fff;
+}
 .container { width: min(1160px, 100% - 64px); margin-inline: auto; }
 .page :is(h1, h2, h3) { line-height: 1.08; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
 .page h2 { font-size: clamp(32px, 3.4vw, 46px); }
