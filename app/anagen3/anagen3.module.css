@@ -406,11 +406,28 @@
 .promoStrip {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
   gap: 5px 9px; padding: 6px 10px; border: 1px solid #a4ef60;
-  border-radius: 9px; color: #254a13; background: #efffe0;
-  box-shadow: 0 0 14px #80ff0050; font-size: 12px; font-weight: 800; line-height: 1.2;
+  border-radius: 9px; color: #203b12;
+  background: linear-gradient(110deg, #b5ff53 0%, #b5ff53 24%, #f3ffdf 40%, #d5ff9b 51%, #9bff29 72%, #b5ff53 100%);
+  background-size: 240% 100%;
+  border-color: #7be000;
+  box-shadow: 0 0 5px #92ff14, 0 0 15px #80ff00a6, 0 0 25px #b0ff4673, inset 0 0 7px #fff9;
+  font-size: 12px; font-weight: 800; line-height: 1.2;
+  animation: promoShine 4.4s ease-in-out infinite, promoRadiance 3s ease-in-out infinite;
 }
 .promoStrip span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.promoStrip .promoLabel { background: var(--action); color: var(--ink); border-radius: 5px; padding: 4px 7px; letter-spacing: .04em; }
+.promoStrip .promoLabel { background: #78f700; color: var(--ink); border-radius: 5px; padding: 4px 7px; letter-spacing: .04em; box-shadow: 0 0 10px #7bff00d9, inset 0 0 4px #e8ffb6; }
+.promoStrip .freeDelivery { color: #193600; font-weight: 900; text-shadow: 0 0 9px #f5ffdc; }
+@keyframes promoShine {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+@keyframes promoRadiance {
+  0%, 100% { box-shadow: 0 0 5px #92ff14, 0 0 15px #80ff00a6, 0 0 25px #b0ff4673, inset 0 0 7px #fff9; }
+  50% { box-shadow: 0 0 7px #8aff00, 0 0 23px #80ff00d9, 0 0 35px #a4ff3d85, inset 0 0 8px #fffd; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promoStrip { animation: none; background-position: 40% 50%; }
+}
 .promoStrip svg { width: 15px; height: 15px; }
 .heroHeading h1 span { color: var(--ink); }
 .heroHeading h1 span::after { color: #276b00; }

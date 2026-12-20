@@ -104,7 +104,7 @@ export default function Anagen3Page() {
         <Link href="/anagen3" prefetch={false} className={styles.brand} aria-label="Anagen by Renova">anagen<span aria-hidden="true">.</span><small>BY RENOVA</small></Link>
         <div className={styles.promoStrip} aria-label="Current offer">
           <span className={styles.promoLabel}>PROMO</span>
-          <span><Icon name="truck" /> Free delivery</span>
+          <span className={styles.freeDelivery}><Icon name="truck" /> Free delivery</span>
           <span title="Subject to address and dispatch confirmation"><Icon name="check" /> Same-day delivery in state capitals</span>
         </div>
         <nav aria-label="Anagen">
