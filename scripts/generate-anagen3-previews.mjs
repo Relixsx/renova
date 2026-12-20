@@ -20,6 +20,7 @@ const specifications = [
     "/anagen/customer-gallery/photo-" + String(index + 1).padStart(2, "0") + ".webp",
     [360, 540, 720, 860, 1080], 74,
   ]),
+  ["/anagen3/hero-comparison.webp", [360, 540, 720, 860, 1080], 74],
   ...["edges", "breakage", "scalp"].map(concern => [
     "/anagen3/concern-" + concern + ".webp", [320, 420, 540], 76,
   ]),

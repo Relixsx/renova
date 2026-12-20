@@ -107,7 +107,7 @@ test('native production Anagen 3 serves an independent page with the shared chec
   ]) assert.ok(html.includes(text), text);
   const hero = html.match(/<section[^>]*aria-labelledby="anagen3-heading"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
   const heroSources = [...hero.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map(([, src]) => src);
-  const heroComparison = "/anagen/customer-gallery/photo-01.webp";
+  const heroComparison = "/anagen3/hero-comparison.webp";
   const manifest = JSON.parse(await readFile('app/anagen3/previews.json', 'utf8'));
   const pathsFor = original => manifest[original].map(variant => variant.src);
   assert.ok(pathsFor('/anagen3/pack-860.webp').includes(heroSources[0]));

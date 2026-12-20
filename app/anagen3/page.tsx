@@ -55,7 +55,13 @@ const customerPhotos = [1, 7, 4, 2, 3, 5, 6, 8, 9].map(number => ({
   alt: `Before and after hair comparison ${number}, shared with Renova`,
 }));
 
-const [heroComparison, ...gallery] = customerPhotos;
+const heroComparison = {
+  src: "/anagen3/hero-comparison.webp",
+  width: 1536,
+  height: 1024,
+  sizes: heroComparisonSizes,
+};
+const gallery = customerPhotos.slice(1);
 const featured = gallery.slice(0, 2);
 const additional = gallery.slice(2);
 const heroComparisonPreview = previewImage(heroComparison.src, heroComparison.sizes);

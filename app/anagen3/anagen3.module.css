@@ -96,7 +96,7 @@
 }
 .heroComparison:focus-visible { outline-offset: -4px; }
 .heroPortrait {
-  --portrait-x: -27%;
+  --portrait-x: -27.7%;
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -104,15 +104,15 @@
   overflow: hidden;
   background: var(--pale);
 }
-.heroPortrait + .heroPortrait { --portrait-x: -76.2%; }
+.heroPortrait + .heroPortrait { --portrait-x: -78.5%; }
 /* Each window crops one portrait from the original gallery photo and clips its baked-in captions. */
 .heroPortrait img {
   position: absolute;
-  inset: 50% auto auto 50%;
+  inset: 0 auto auto 50%;
   width: max(220%, calc(1.78 * var(--photo-height)));
   max-width: none;
   height: auto;
-  transform: translate(var(--portrait-x), -51.4%);
+  transform: translateX(var(--portrait-x));
 }
 .heroPortrait > span {
   position: relative;

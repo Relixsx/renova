@@ -322,5 +322,27 @@
       "width": 941,
       "src": "/anagen3/previews/whatsapp-5-941.389f10afc74c.webp"
     }
+  ],
+  "/anagen3/hero-comparison.webp": [
+    {
+      "width": 360,
+      "src": "/anagen3/previews/hero-comparison-360.2d68e6d9419f.webp"
+    },
+    {
+      "width": 540,
+      "src": "/anagen3/previews/hero-comparison-540.42a487c24374.webp"
+    },
+    {
+      "width": 720,
+      "src": "/anagen3/previews/hero-comparison-720.785f212c723d.webp"
+    },
+    {
+      "width": 860,
+      "src": "/anagen3/previews/hero-comparison-860.ecd3ec225ef5.webp"
+    },
+    {
+      "width": 1080,
+      "src": "/anagen3/previews/hero-comparison-1080.0c8fa4a0f6bb.webp"
+    }
   ]
 }
