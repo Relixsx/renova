@@ -51,7 +51,7 @@ export function Anagen3Packages() {
 
   return <div id="packages" className={styles.packages}>
     <fieldset>
-      <legend>Choose your package</legend>
+      <legend>Choose your sachets</legend>
       <div className={styles.packageGrid}>
         {ANAGEN.bundles.map(bundle => (
           <label key={bundle.packs} className={styles.packageCard}>
@@ -62,15 +62,16 @@ export function Anagen3Packages() {
                 onChange={() => selectAnagenPackage(bundle.packs, "anagen3")} />
               {bundle.label}
             </span>
-            <strong>{money(bundle.totalKobo)}</strong>
+            <del aria-label={`${bundle.packs === 1 ? "Regular price" : "Price when bought separately"} ${money(bundle.regularKobo)}`} title={bundle.packs === 1 ? "Regular price" : "Price when bought separately"}>{money(bundle.regularKobo)}</del>
+            <strong className={styles.promoPrice}>{money(bundle.totalKobo)}</strong>
             <small>{unavailable(bundle.packs) ? "Unavailable" :
-              bundle.savingKobo ? `Save ${money(bundle.savingKobo)}` : "2 sachets"}</small>
+              `Save ${money(bundle.savingKobo)}`}</small>
           </label>
         ))}
       </div>
     </fieldset>
     {unavailable(selected.packs) ?
-      <button id="anagen3-primary" className={styles.button} type="button" disabled>Package unavailable</button> :
+      <button id="anagen3-primary" className={styles.button} type="button" disabled>Quantity unavailable</button> :
       <a id="anagen3-primary" href="#order-form" className={styles.button}>
         <span>Order now · {money(selected.totalKobo)}</span><span aria-hidden="true">→</span>
       </a>}

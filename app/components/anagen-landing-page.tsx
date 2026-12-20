@@ -14,9 +14,9 @@ type LandingPath = "/anagen" | "/anagen2";
 export function anagenLandingMetadata(path: LandingPath): Metadata {
   return {
   title: "Anagen Hair Reviver",
-  description: "Discover Anagen herbal hair treatment at Renova. Two sachets and an application guide in each pack. From ₦11,200 with free doorstep delivery and payment on delivery.",
+  description: "Discover Anagen herbal hair treatment at Renova. One large sachet per unit, with an application guide. From ₦11,200 with free doorstep delivery and payment on delivery.",
   alternates: { canonical: path },
-  openGraph: { title: "Anagen Hair Reviver | Renova", description: "Choose your Anagen package. Free doorstep delivery and payment on delivery.", url: path, type: "website", images: [{ url: absoluteUrl("/anagen/product-studio.webp"), alt: "Anagen Hair Reviver silver pack on white" }] },
+  openGraph: { title: "Anagen Hair Reviver | Renova", description: "Choose your Anagen sachets. Free doorstep delivery and payment on delivery.", url: path, type: "website", images: [{ url: absoluteUrl("/anagen/product-studio.webp"), alt: "Anagen Hair Reviver silver pouch on white" }] },
   twitter: { card: "summary_large_image", title: "Anagen Hair Reviver | Renova", description: "Herbal hair care, delivered by Renova.", images: [absoluteUrl("/anagen/product-studio.webp")] },
   };
 }
@@ -53,7 +53,7 @@ const benefits = [
 export function AnagenLandingPage({ variant, path }: { variant: "gold" | "lime"; path: LandingPath }) {
   const showSupportingSections = path !== "/anagen";
   const supportPhone = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
-  const jsonLd = { "@context": "https://schema.org", "@type": "Product", name: ANAGEN.name, sku: ANAGEN.sku, brand: { "@type": "Brand", name: "Anagen" }, description: "10g herbal hair-care blend; two sachets and an application guide per pack.", image: [absoluteUrl("/anagen/product-studio.webp"), absoluteUrl("/anagen/ari.jpg")], offers: { "@type": "Offer", url: absoluteUrl(path), price: "11200.00", priceCurrency: "NGN" } };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Product", name: ANAGEN.name, sku: ANAGEN.sku, brand: { "@type": "Brand", name: "Anagen" }, description: "Herbal hair-care blend; one large sachet per unit with an application guide.", image: [absoluteUrl("/anagen/product-studio.webp"), absoluteUrl("/anagen/ari.jpg")], offers: { "@type": "Offer", url: absoluteUrl(path), price: "11200.00", priceCurrency: "NGN" } };
   return <main className={`${styles.page}${variant === "lime" ? ` ${styles.limeTheme}` : ""}`} data-anagen-theme={variant}>
     <ProductMetaTracker slug={ANAGEN.slug} name={ANAGEN.name} value={11200} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
@@ -63,7 +63,7 @@ export function AnagenLandingPage({ variant, path }: { variant: "gold" | "lime";
     <section className={styles.hero}><div className={`${styles.container} ${styles.heroGrid}`}>
       <div className={styles.heroIntro}><span className={styles.heroBadge}><Icon name="leaf" /> 100% natural herbal formula</span><p className={styles.heroEyebrow}>Anagen Hair Reviver</p></div>
       <h1 className={styles.heroHeading}>Reclaim your edge.<br />Embrace your strand in just <em>14 days.</em></h1>
-      <figure className={styles.heroMedia}><div className={styles.imageFrame}><img src="/anagen/product-studio.webp" alt="Anagen Hair Reviver silver resealable pack with herbal sachets, presented on a white background" width="1024" height="1024" loading="eager" fetchPriority="high" decoding="async" /></div><figcaption>2 sachets + application guide in every pack</figcaption></figure>
+      <figure className={styles.heroMedia}><div className={styles.imageFrame}><img src="/anagen/product-studio.webp" alt="Anagen Hair Reviver silver resealable pouch with herbal powder, presented on a white background" width="1024" height="1024" loading="eager" fetchPriority="high" decoding="async" /></div><figcaption>One large sachet per unit + application guide</figcaption></figure>
       <p className={styles.heroCopy}>Give your hair a fresh start with Anagen — a potent mix of traditional herbs in solid form. Mix it directly with your preferred hair cream or oil.</p>
       <div className={styles.heroIngredients}><strong>Pure herbal hair food. No water or fillers.</strong><p>🌱 Fenugreek &amp; amla for stronger, fuller-looking hair</p><p>🌿 Rosemary &amp; moringa for your scalp-care routine</p><small>A concentrated blend. A little goes a long way.</small></div>
       <div className={styles.heroPurchase}>
@@ -76,11 +76,11 @@ export function AnagenLandingPage({ variant, path }: { variant: "gold" | "lime";
     ] as const).map(([icon,title,description]) => <article key={title}><Icon name={icon} /><h2>{title}</h2><p>{description}</p></article>)}</div></section>
 
     {showSupportingSections && (
-      <section className={`${styles.section} ${styles.container}`}><div className={styles.valueBanner}><Icon name="box" /><div><span className={styles.yellowLabel}>No half measures</span><h2>Why every pack contains 2 sachets.</h2><p>Each Anagen pack comes with <strong>two sachets of natural hair mix</strong>, plus a printed application guide. You receive the full pack — ready to add to the hair-care routine you already know.</p></div></div></section>
+      <section className={`${styles.section} ${styles.container}`}><div className={styles.valueBanner}><Icon name="box" /><div><span className={styles.yellowLabel}>No half measures</span><h2>One large sachet. Easy to use.</h2><p>Each unit is <strong>one large sachet of natural hair mix</strong>, with a printed application guide — ready to add to your hair-care routine.</p></div></div></section>
     )}
 
     <section className={`${styles.section} ${styles.container}`} id="about-anagen"><header className={styles.sectionIntro}><p className={styles.eyebrow}>A closer look</p><h2>What makes Anagen so special?</h2><p>A 10g concentrated mix of traditional herbs, made to fit into your everyday hair-care routine.</p></header><div className={styles.productDetails}><img src="/anagen/anagenraw.jpg" alt="A closer look at the Anagen hair-care blend" width="800" height="800" loading="lazy" decoding="async" /><div>{[
-      ["Versatile application", "Mix Anagen with your preferred hair cream, pomade or oil. Follow the application guide included in your pack."],
+      ["Versatile application", "Mix Anagen with your preferred hair cream, pomade or oil. Follow the application guide included with your order."],
       ["Pure organic goodness", "A solid herbal blend with no added water or fillers. A little goes a long way."],
       ["14-day visible results", "Our supplier reports visible baby hair and fuller-looking growth within two weeks of consistent use. Individual results vary."],
     ].map(([title,body]) => <article key={title}><span><Icon name="leaf" /></span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></div></section>
@@ -97,9 +97,9 @@ export function AnagenLandingPage({ variant, path }: { variant: "gold" | "lime";
 
     <AnagenComparisonGallery />
 
-    <section className={`${styles.section} ${styles.container}`} id="packages"><header className={styles.sectionIntro}><p className={styles.eyebrow}>Special promo offer</p><h2>Choose your Anagen package.</h2><p>Free doorstep delivery with every package. Pay when you receive it.</p></header><div className={styles.packageGrid}>{ANAGEN.bundles.map((offer) => <article key={offer.packs} className={offer.packs === 2 ? styles.featuredPackage : ""}><span className={styles.packageLabel}>{offer.savingKobo ? `Save ₦${(offer.savingKobo / 100).toLocaleString("en-NG")}` : "Start your routine"}</span><h3>{offer.label} of Anagen</h3><p>{offer.packs * 2} sachets + application guide</p><strong>₦{(offer.totalKobo / 100).toLocaleString("en-NG")}</strong>{offer.packs === 1 && <s>₦15,000</s>}<small><Icon name="truck" /> Free doorstep delivery</small><AnagenBundleLink packs={offer.packs} className={styles.button}>Choose your package <Icon name="arrow" /></AnagenBundleLink></article>)}</div></section>
+    <section className={`${styles.section} ${styles.container}`} id="packages"><header className={styles.sectionIntro}><p className={styles.eyebrow}>Special promo offer</p><h2>Choose your Anagen package.</h2><p>Free doorstep delivery with every order. Pay when you receive it.</p></header><div className={styles.packageGrid}>{ANAGEN.bundles.map((offer) => <article key={offer.packs} className={offer.packs === 2 ? styles.featuredPackage : ""}><span className={styles.packageLabel}>{offer.savingKobo ? `Save ₦${(offer.savingKobo / 100).toLocaleString("en-NG")}` : "Start your routine"}</span><h3>{offer.label} of Anagen</h3><p>Application guide included</p><strong>₦{(offer.totalKobo / 100).toLocaleString("en-NG")}</strong><s title={offer.packs === 1 ? "Regular price" : "Price when bought separately"}>₦{(offer.regularKobo / 100).toLocaleString("en-NG")}</s><small><Icon name="truck" /> Free doorstep delivery</small><AnagenBundleLink packs={offer.packs} className={styles.button}>Choose your sachets <Icon name="arrow" /></AnagenBundleLink></article>)}</div></section>
 
-    <section className={`${styles.section} ${styles.container}`}><div className={styles.contents}><img src="/anagen/ari.jpg" alt="Anagen pack contents and application guide" width="800" height="800" loading="lazy" decoding="async" /><div><p className={styles.eyebrow}>Inside your pack</p><h2>Everything you need to get started.</h2><article><Icon name="box" /><div><h3>2 sachets of Anagen natural mix</h3><p>A concentrated herbal blend divided into two sachets in every pack.</p></div></article><article><Icon name="check" /><div><h3>A step-by-step procedure guide</h3><p>Printed instructions explaining how to mix and apply the formula with your hair cream or oil.</p></div></article></div></div></section>
+    <section className={`${styles.section} ${styles.container}`}><div className={styles.contents}><img src="/anagen/ari.jpg" alt="Anagen product contents and application guide" width="800" height="800" loading="lazy" decoding="async" /><div><p className={styles.eyebrow}>What comes with your order</p><h2>Everything you need to get started.</h2><article><Icon name="box" /><div><h3>One large sachet of Anagen natural mix per unit</h3><p>A concentrated herbal blend in each sealed sachet.</p></div></article><article><Icon name="check" /><div><h3>A step-by-step procedure guide</h3><p>Printed instructions explaining how to mix and apply the formula with your hair cream or oil.</p></div></article></div></div></section>
 
 
     {showSupportingSections && (

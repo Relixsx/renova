@@ -146,7 +146,7 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
     <span className={styles.successMark} aria-hidden="true">✓</span>
     <p className={styles.eyebrow}>{funnel ? "Order received" : "Renova order confirmed"}</p>
     <h2>Thank you. Your Anagen order is in.</h2>
-    <p>{received.packs} {received.packs === 1 ? "pack" : "packs"} · <strong>{money(received.totalKobo)}</strong> payable on delivery. Doorstep delivery is free.</p>
+    <p>{received.packs} {received.packs === 1 ? "sachet" : "sachets"} · <strong>{money(received.totalKobo)}</strong> payable on delivery. Doorstep delivery is free.</p>
     <div className={styles.reference} data-order-reference={funnel}><span>Your order number</span><strong>{received.orderNumber}</strong></div>
     <p>{funnel ? "Keep your phone available. Renova will contact you to confirm delivery and send order updates to the WhatsApp number you entered." : "Our team will contact you to confirm delivery. Your WhatsApp confirmation and delivery updates use the number you entered."}</p>
     <p><strong>Estimated delivery: {ANAGEN.estimate}.</strong>{!funnel && " Same-day delivery in state capitals is subject to address and dispatch confirmation."}</p>
@@ -190,18 +190,18 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
           <label htmlFor="anagen-state">State <span>*</span><select id="anagen-state" name="stateCode" autoComplete="address-level1" required value={stateCode} onChange={(event) => setStateCode(event.target.value)}><option value="">Select your state</option>{states.map((state) => <option key={state.code} value={state.code}>{state.code === "FC" ? "FCT — Abuja" : state.name}</option>)}</select></label>
           <label htmlFor="anagen-lga">Local government area <small>Optional</small><select id="anagen-lga" name="lga" key={stateCode} defaultValue="" disabled={!stateCode}><option value="">{!stateCode ? "Select your state first" : lgaOptions?.code === stateCode ? "Leave blank if you’re not sure" : "Loading local government areas…"}</option>{localGovernments.map((area) => <option key={area.name} value={area.name}>{area.name}</option>)}</select></label>
         </div>
-        <label htmlFor="anagen-quantity">Choose your package <span>*</span><select id="anagen-quantity" name="quantity" value={quantity} onChange={(event) => {
+        <label htmlFor="anagen-quantity">Choose your sachets <span>*</span><select id="anagen-quantity" name="quantity" value={quantity} onChange={(event) => {
           const packs = Number(event.target.value);
           setQuantity(packs);
           selectAnagenPackage(packs, funnel);
         }}>{ANAGEN.bundles.map((offer) => <option key={offer.packs} value={offer.packs} disabled={typeof stock === "number" && stock < offer.packs}>{offer.label} — {money(offer.totalKobo)}{offer.savingKobo ? ` (save ${money(offer.savingKobo)})` : ""}</option>)}</select></label>
         <fieldset className={styles.availability} data-availability={funnel}><legend>When will you be available to receive it? <span>*</span></legend><div><label><input type="radio" name="availabilityDay" value="Today" required /><span>Today</span></label><label><input type="radio" name="availabilityDay" value="Tomorrow" required /><span>Tomorrow</span></label></div></fieldset>
         <p className={styles.fieldHint}>Your availability helps us arrange delivery. Our team will confirm your delivery time.</p>
-        <div className={styles.orderTotal} data-order-total={funnel} aria-live={funnel ? "polite" : undefined}><span>{bundle.label} of Anagen <small>{quantity * 2} sachets + application guide</small></span><strong>{money(bundle.totalKobo)}</strong><span>Doorstep delivery</span><b>FREE</b><span className={styles.totalLabel}>Pay on delivery</span><strong>{money(bundle.totalKobo)}</strong></div>
+        <div className={styles.orderTotal} data-order-total={funnel} aria-live={funnel ? "polite" : undefined}><span>{bundle.label} of Anagen <small>Application guide included</small></span><strong>{money(bundle.totalKobo)}</strong><span>Doorstep delivery</span><b>FREE</b><span className={styles.totalLabel}>Pay on delivery</span><strong>{money(bundle.totalKobo)}</strong></div>
         <label className={styles.agreement} htmlFor="anagen-commitment"><input id="anagen-commitment" name="commitment" type="checkbox" value="yes" required /><span>I confirm that I intend to receive this order and pay {money(bundle.totalKobo)} on delivery.</span></label>
         <p className={styles.updatesNotice}>By placing this order, you request an order confirmation and daily delivery updates on WhatsApp at the number above. <Link href="/privacy">Privacy policy</Link>.</p>
         <div className={styles.honeypot} aria-hidden="true"><label htmlFor="anagen-website">Website<input id="anagen-website" name="website" tabIndex={-1} autoComplete="off" /></label></div>
-        {funnel && typeof stock === "number" && stock > 0 && stock < quantity && <p className={styles.formNotice} role="status">This package is currently unavailable. Choose an available package.</p>}
+        {funnel && typeof stock === "number" && stock > 0 && stock < quantity && <p className={styles.formNotice} role="status">This quantity is currently unavailable. Choose an available quantity.</p>}
         {error && <p className={styles.formError} role="alert">{error}</p>}
         {referenceUsed && <button className={styles.secondaryButton} type="button" onClick={() => {
           pendingKey.current = "";

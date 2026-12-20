@@ -44,7 +44,7 @@ test('native production Gold and Electric Lime pages keep their URLs, shared ord
   assert.ok(productData,`${path}: product structured data is present`);
   assert.equal(productData.offers.url,`https://shoprenova.com.ng${path}`);
   assert.equal(productData.sku,'REN-ANAGEN-10G');
-  for(const text of ['id="order-form"','name="whatsappPhone"','name="availabilityDay"','₦11,200','₦20,400','₦28,600','TODAY /','24-HOUR DELIVERY','subject to address &amp; dispatch confirmation'])assert.ok(html.includes(text),text);
+  for(const text of ['id="order-form"','name="whatsappPhone"','name="availabilityDay"','₦11,200','₦19,500','₦26,000','TODAY /','24-HOUR DELIVERY','subject to address &amp; dispatch confirmation'])assert.ok(html.includes(text),text);
   if(theme==='lime')assert.ok(html.includes('1–2 working days'),'Electric Lime delivery note');
   assert.doesNotMatch(html,/name="(?:alternativePhone|cityTown)"/);
   assert.match(html,/<select(?=[^>]*id="anagen-lga")(?![^>]*required)[^>]*>/);
@@ -98,9 +98,9 @@ test('native production Anagen 3 serves an independent page with the shared chec
   const html = await response.text();
   for (const text of [
    'https://shoprenova.com.ng/anagen3', 'id="anagen3-primary"', 'id="order-form"',
-   'Anagen Hair Reviver', 'Two sealed sachets', 'Pay on delivery',
-   'Before &amp; after photos', 'Photos shared by Anagen’s supplier', 'What comes in your pack',
-   '₦11,200', '₦20,400', '₦28,600', 'Save ₦2,000', 'Save ₦5,000',
+   'Anagen Hair Reviver', 'Large sealed sachet', 'Pay on delivery',
+   'Before &amp; after photos', 'Photos shared by Anagen’s supplier', 'What comes with your order',
+   '₦11,200', '₦19,500', '₦26,000', 'Save ₦2,900', 'Save ₦7,600',
    'name="fullName"', 'name="phone"', 'name="whatsappPhone"', 'name="streetAddress"',
    'name="stateCode"', 'name="availabilityDay"', 'name="commitment"', 'data-anagen-funnel="anagen3"',
    'Use my delivery number for WhatsApp', 'Place my order — pay on delivery',
@@ -119,7 +119,7 @@ test('native production Anagen 3 serves an independent page with the shared chec
   assert.match(hero, /<span>Before<\/span>[\s\S]*<span>After<\/span>/);
   assert.match(hero, /id="packages"[\s\S]*id="anagen3-primary"/);
   assert.deepEqual([...hero.matchAll(/<input(?=[^>]*name="anagen-package")[^>]*value="(\d+)"/g)].map(([, packs]) => packs), ['1', '2', '3']);
-  for (const text of ['₦11,200', '₦20,400', '₦28,600', 'Free delivery', 'Pay on delivery']) assert.ok(hero.includes(text), text);
+  for (const text of ['₦11,200', '₦19,500', '₦26,000', 'Free delivery', 'Pay on delivery']) assert.ok(hero.includes(text), text);
   assert.doesNotMatch(html, /application illustration|\/anagen3\/(?:previews\/)?(?:application-\d+|concern-)/i);
   const gallery = html.match(/<section id="customer-photos"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
   const photoSources = [...gallery.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map(([, src]) => src);

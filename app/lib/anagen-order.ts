@@ -42,7 +42,7 @@ export function validateAnagenOrder(input: unknown) {
   const key = text(payload.idempotencyKey, "order reference", 36);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(key)) throw new AnagenOrderError("Refresh the page and try your order again.");
   const bundle = ANAGEN.bundles.find((item) => item.packs === payload.quantity);
-  if (!bundle) throw new AnagenOrderError("Choose 1, 2 or 3 packs.");
+  if (!bundle) throw new AnagenOrderError("Choose 1, 2 or 3 sachets.");
   const raw = payload.details;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new AnagenOrderError("Complete your delivery details.");
   const fields = raw as Record<string, unknown>;

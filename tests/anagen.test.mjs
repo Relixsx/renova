@@ -89,7 +89,7 @@ test("Anagen optional email still sends owner email and one confirmation to the 
   assert.equal(owner().length, 1);
   const mail = owner()[0];
   assert.deepEqual(mail.body.to, ["airebirth5@gmail.com"]);
-  for (const text of ["Not provided", "2348000000001", "2348000000002", "Tomorrow", "Anagen", "1 pack", "₦11,200"]) assert.ok(mail.body.text.includes(text), text);
+  for (const text of ["Not provided", "2348000000001", "2348000000002", "Tomorrow", "Anagen", "1 sachet", "₦11,200"]) assert.ok(mail.body.text.includes(text), text);
   assert.equal(calls.filter((call) => call.url === "https://api.resend.com/emails").length, 1);
   assert.equal(calls.filter((call) => call.url.includes("forms.example")).length, 0);
   assert.equal(mail.headers["Idempotency-Key"], `renova-owner-order-${order.orderNumber}`);
@@ -112,7 +112,7 @@ test("compact Anagen checkout accepts an address containing the town with option
   value.details.streetAddress = "12 Example Street, Ikeja, near the library";
   const result = await route.POST(request(value)); assert.equal(result.status, 201);
   const [order] = await anagenOrders(); const address = JSON.parse(order.addressJson);
-  assert.equal(order.totalKobo, 2040000); assert.equal(order.customerEmail, "");
+  assert.equal(order.totalKobo, 1950000); assert.equal(order.customerEmail, "");
   assert.equal(address.streetAddress, value.details.streetAddress); assert.equal(address.state, "Lagos");
   assert.equal(address.cityTown, ""); assert.equal(address.lga, ""); assert.equal(address.alternativePhone, "");
   assert.equal(owner().length, 1); assert.equal(graph().length, 1);
@@ -155,7 +155,7 @@ test("Anagen 3 uses the shared checkout and saves bounded attribution once, with
   const result = await route.POST(request(value));
   assert.equal(result.status, 201);
   const body = await result.json();
-  assert.deepEqual([body.packs, body.totalKobo], [2, 2040000]);
+  assert.deepEqual([body.packs, body.totalKobo], [2, 1950000]);
   const retry = await route.POST(request({ ...value, campaign: { utm_campaign: "different" } }));
   assert.equal(retry.status, 200);
   assert.equal((await retry.json()).alreadyReceived, true);
@@ -309,8 +309,16 @@ test("Anagen form renders a separate WhatsApp field, optional email and all Nige
   assert.match(html, /<input(?=[^>]*name="availabilityDay")(?=[^>]*required)(?=[^>]*value="Tomorrow")[^>]*>/);
   assert.match(html, /Include your town or city here/); assert.match(html, /Use delivery number/);
   assert.match(html, /FCT — Abuja/); assert.match(html, /value="LA"/); assert.match(html, /value="ZA"/);
-  assert.match(html, /₦11,200/); assert.match(html, /₦20,400/); assert.match(html, /₦28,600/);
+  assert.match(html, /₦11,200/); assert.match(html, /₦19,500/); assert.match(html, /₦26,000/);
   assert.match(html, /wa\.me\/2348000000000/); assert.doesNotMatch(html, /2347032161983|1023272507453983|process_order\.php/);
   const unavailable = renderToStaticMarkup(React.createElement(AnagenOrderForm, { stock: 0, supportPhone: "", states: anagenStates }));
   assert.match(unavailable, /currently unavailable/); assert.match(unavailable, /fieldset disabled/);
+});
+
+
+test("Anagen sachet promo offers use exact authoritative prices and regular-price savings", () => {
+  assert.deepEqual(ANAGEN.bundles.map(b => [b.label, b.totalKobo, b.regularKobo, b.savingKobo]), [
+    ["1 sachet", 1120000, 1650000, 530000], ["2 sachets", 1950000, 2240000, 290000], ["3 sachets", 2600000, 3360000, 760000],
+  ]);
+  for (const b of ANAGEN.bundles) assert.equal(b.regularKobo - b.totalKobo, b.savingKobo);
 });

@@ -10,7 +10,7 @@ import { AnagenDiagnostics } from "./diagnostics";
 import styles from "./anagen3.module.css";
 
 const title = "Anagen Hair Reviver · From ₦11,200";
-const description = "Anagen is a concentrated herbal hair-care blend with two sachets and an application guide per pack. Free doorstep delivery and pay on delivery with Renova.";
+const description = "Anagen is a concentrated herbal hair-care blend available in individual sachets with an application guide. Free doorstep delivery and pay on delivery with Renova.";
 const heroImage = "/anagen3/pack-860.webp";
 const shortScreen = "(max-width: 480px) and (max-height: 720px)";
 const productPreview = previewImage(heroImage,
@@ -87,10 +87,10 @@ export default function Anagen3Page() {
   const [starter] = ANAGEN.bundles;
   const support = supportPhone ? `https://wa.me/${supportPhone}` : "mailto:support@shoprenova.com.ng";
   const questions: [string, React.ReactNode][] = [
-    ["What comes in each pack?", "Each 10 g pack has two sachets of Anagen natural mix and a printed application guide."],
-    ["Can I use my own hair cream or oil?", "Yes. Follow the instructions in the pack to mix Anagen with your preferred hair cream or oil."],
+    ["What comes with my order?", "Each unit is one large sealed sachet of Anagen natural mix. A printed application guide is included."],
+    ["Can I use my own hair cream or oil?", "Yes. Follow the included instructions to mix Anagen with your preferred hair cream or oil."],
     ["How much does delivery cost?", "Doorstep delivery is free on every bundle shown on this page."],
-    ["When should I expect my order?", `Estimated delivery is ${ANAGEN.estimate}. Renova will confirm timing for your address.`],
+    ["When should I expect my order?", `Same-day delivery in state capitals is subject to address and dispatch confirmation. Elsewhere, estimated delivery is ${ANAGEN.estimate}.`],
     ["How do I track my order?", <>Keep the reference shown after you submit the form. Use it to <Link href="/track-order" prefetch={false}>track your order</Link> or contact <a href={support}>Renova support</a>.</>],
     ["What is the return policy?", <>See Renova’s <Link href="/returns" prefetch={false}>returns policy</Link> for eligibility and fees. Request an eligible return within seven calendar days of delivery.</>],
   ];
@@ -102,8 +102,13 @@ export default function Anagen3Page() {
     <header className={styles.masthead}>
       <div className={styles.container}>
         <Link href="/anagen3" prefetch={false} className={styles.brand} aria-label="Anagen by Renova">anagen<span aria-hidden="true">.</span><small>BY RENOVA</small></Link>
+        <div className={styles.promoStrip} aria-label="Current offer">
+          <span className={styles.promoLabel}>PROMO</span>
+          <span><Icon name="truck" /> Free delivery</span>
+          <span title="Subject to address and dispatch confirmation"><Icon name="check" /> Same-day delivery in state capitals</span>
+        </div>
         <nav aria-label="Anagen">
-          <a href="#packages" className={styles.navLink}>Packages</a>
+          <a href="#packages" className={styles.navLink}>Sachets</a>
           <a href="#customer-photos" className={styles.navLink}>Before &amp; after</a>
           <a href="#customer-testimonials" className={styles.navLink}>Testimonials</a>
           <a href="#faq" className={styles.navLink}>FAQ</a>
@@ -151,9 +156,9 @@ export default function Anagen3Page() {
       </section>
 
       <section className={`${styles.container} ${styles.included}`} aria-labelledby="inside-heading">
-        <h2 id="inside-heading">What comes in your pack</h2>
+        <h2 id="inside-heading">What comes with your order</h2>
         <ul>
-          <li><Icon name="box" /><div><h3>Two sealed sachets</h3><p>10 g of herbal powder in each pack.</p></div></li>
+          <li><Icon name="box" /><div><h3>Large sealed sachet</h3><p>One large sachet of herbal powder per unit.</p></div></li>
           <li><Icon name="leaf" /><div><h3>Herbal blend</h3><p>Fenugreek, amla, moringa and rosemary.</p></div></li>
           <li><Icon name="guide" /><div><h3>Printed guide</h3><p>Step-by-step instructions for mixing and applying Anagen.</p></div></li>
         </ul>
@@ -204,7 +209,7 @@ export default function Anagen3Page() {
             <ul>
               <li><Icon name="wallet" /> Pay when you receive it</li>
               <li><Icon name="truck" /> Free doorstep delivery</li>
-              <li><Icon name="check" /> Estimated {ANAGEN.estimate}</li>
+              <li><Icon name="check" /> Same-day delivery in state capitals, subject to confirmation; otherwise {ANAGEN.estimate}</li>
             </ul>
           </aside>
           <div className={styles.formFrame}><Anagen3Checkout supportPhone={supportPhone} states={anagenStates} /></div>

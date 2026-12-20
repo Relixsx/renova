@@ -38,13 +38,13 @@ export async function POST(request: Request) {
     }
     // Use the store's existing catalogue availability workflow; count packs,
     // rather than treating a three-pack bundle as one available pack.
-    if (stock < bundle.packs) throw new AnagenOrderError("That pack quantity is currently unavailable. Choose a smaller bundle or contact Renova.", 409);
+    if (stock < bundle.packs) throw new AnagenOrderError("That sachet quantity is currently unavailable. Choose a smaller bundle or contact Renova.", 409);
     const item = {
       slug: product.slug, sku: product.sku,
       name: `${product.name} — ${bundle.label}`,
-      variant: `${bundle.packs * 2} sachets · ${bundle.label}`,
+      variant: bundle.label,
       quantity: 1, packQuantity: bundle.packs,
-      // A bundle is one priced line. This keeps ₦28,600 exact without a
+      // A bundle is one priced line. This keeps the bundle total exact without a
       // fractional per-pack kobo value or a misleading 3 × ₦11,200 total.
       unitPriceKobo: bundle.totalKobo, imageUrl: product.imageUrl,
     };
