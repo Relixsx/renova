@@ -11,8 +11,8 @@ export const ANAGEN = Object.freeze({
   categorySlug: "health-beauty",
   bundles: Object.freeze([
     { packs: 1, label: "1 sachet", totalKobo: 1050000, regularKobo: 1650000, savingKobo: 600000 },
-    { packs: 2, label: "2 sachets", totalKobo: 1950000, regularKobo: 2240000, savingKobo: 290000 },
-    { packs: 3, label: "3 sachets", totalKobo: 2600000, regularKobo: 3360000, savingKobo: 760000 },
+    { packs: 2, label: "2 sachets", totalKobo: 1950000, regularKobo: 2100000, savingKobo: 150000 },
+    { packs: 3, label: "3 sachets", totalKobo: 2600000, regularKobo: 3150000, savingKobo: 550000 },
   ]),
 });
 

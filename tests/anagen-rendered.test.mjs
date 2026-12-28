@@ -100,7 +100,7 @@ test('native production Anagen 3 serves an independent page with the shared chec
    'https://shoprenova.com.ng/anagen3', 'id="anagen3-primary"', 'id="order-form"',
    'Anagen Hair Reviver', 'Large sealed sachet', 'Pay on delivery',
    'Before &amp; after photos', 'Photos shared by Anagen’s supplier', 'What comes with your order',
-   '₦10,500', '₦19,500', '₦26,000', 'Save ₦6,000', 'Save ₦2,900', 'Save ₦7,600',
+   '₦10,500', '₦19,500', '₦26,000', 'Save ₦6,000', 'Save ₦1,500', 'Save ₦5,500',
    'name="fullName"', 'name="phone"', 'name="whatsappPhone"', 'name="streetAddress"',
    'name="stateCode"',  'name="commitment"', 'data-anagen-funnel="anagen3"',
    'Leave blank to use your delivery number for WhatsApp updates.', 'data-anagen-whatsapp-support', 'Place my order — pay on delivery',

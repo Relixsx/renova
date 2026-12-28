@@ -317,7 +317,7 @@ test("Anagen form renders optional WhatsApp, simplified fields and all Nigerian 
 
 test("Anagen sachet promo offers use exact authoritative prices and regular-price savings", () => {
   assert.deepEqual(ANAGEN.bundles.map(b => [b.label, b.totalKobo, b.regularKobo, b.savingKobo]), [
-    ["1 sachet", 1050000, 1650000, 600000], ["2 sachets", 1950000, 2240000, 290000], ["3 sachets", 2600000, 3360000, 760000],
+    ["1 sachet", 1050000, 1650000, 600000], ["2 sachets", 1950000, 2100000, 150000], ["3 sachets", 2600000, 3150000, 550000],
   ]);
   for (const b of ANAGEN.bundles) assert.equal(b.regularKobo - b.totalKobo, b.savingKobo);
 });
