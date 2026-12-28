@@ -17,7 +17,11 @@ declare global {
 
 export function MetaPixelLoader() {
   useEffect(() => {
-    const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+    // Use the new live ShopRenova pixel even if the old deployment environment is still configured.
+    // Keep the environment variable for local and preview environments.
+    const hostname = window.location.hostname.toLowerCase();
+    const isProductionStore = hostname === "shoprenova.com.ng" || hostname === "www.shoprenova.com.ng";
+    const pixelId = isProductionStore ? "42401361419462859" : process.env.NEXT_PUBLIC_META_PIXEL_ID;
     if (!pixelId) return;
 
     if (window.fbq) {
