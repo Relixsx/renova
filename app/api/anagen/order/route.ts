@@ -45,7 +45,7 @@ export async function POST(request: Request) {
       variant: bundle.label,
       quantity: 1, packQuantity: bundle.packs,
       // A bundle is one priced line. This keeps the bundle total exact without a
-      // fractional per-pack kobo value or a misleading 3 × ₦11,200 total.
+      // fractional per-pack kobo value or a misleading 3 × ₦10,500 total.
       unitPriceKobo: bundle.totalKobo, imageUrl: product.imageUrl,
     };
     const landingSource = anagenCampaignSource(request, funnel);

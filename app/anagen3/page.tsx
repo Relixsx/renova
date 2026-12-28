@@ -9,7 +9,7 @@ import { previewImage } from "./previews";
 import { AnagenDiagnostics } from "./diagnostics";
 import styles from "./anagen3.module.css";
 
-const title = "Anagen Hair Reviver · From ₦11,200";
+const title = "Anagen Hair Reviver · From ₦10,500";
 const description = "Anagen is a concentrated herbal hair-care blend available in individual sachets with an application guide. Free doorstep delivery and pay on delivery with Renova.";
 const heroImage = "/anagen3/pack-860.webp";
 const shortScreen = "(max-width: 480px) and (max-height: 720px)";

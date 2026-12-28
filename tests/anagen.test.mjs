@@ -89,7 +89,7 @@ test("Anagen optional email still sends owner email and one confirmation to the 
   assert.equal(owner().length, 1);
   const mail = owner()[0];
   assert.deepEqual(mail.body.to, ["airebirth5@gmail.com"]);
-  for (const text of ["Not provided", "2348000000001", "2348000000002", "Tomorrow", "Anagen", "1 sachet", "₦11,200"]) assert.ok(mail.body.text.includes(text), text);
+  for (const text of ["Not provided", "2348000000001", "2348000000002", "Tomorrow", "Anagen", "1 sachet", "₦10,500"]) assert.ok(mail.body.text.includes(text), text);
   assert.equal(calls.filter((call) => call.url === "https://api.resend.com/emails").length, 1);
   assert.equal(calls.filter((call) => call.url.includes("forms.example")).length, 0);
   assert.equal(mail.headers["Idempotency-Key"], `renova-owner-order-${order.orderNumber}`);
@@ -227,7 +227,7 @@ test("Anagen validation rejects missing WhatsApp, unagreed orders, invalid quant
 
 test("Anagen unpublished, unavailable and mismatched catalogue offers do not create an order", async () => {
   for (const patch of [{ stock: 0 }, { stock: 2 }, { isPublished: false }, { priceKobo: 100 }, { paymentMode: "prepaid" }, { sku: "OTHER-SKU" }]) {
-    await db.update(schema.products).set({ stock: 50, isPublished: true, priceKobo: 1120000, paymentMode: "cash_on_delivery", sku: ANAGEN.sku, ...patch }).where(eq(schema.products.slug, ANAGEN.slug));
+    await db.update(schema.products).set({ stock: 50, isPublished: true, priceKobo: 1050000, paymentMode: "cash_on_delivery", sku: ANAGEN.sku, ...patch }).where(eq(schema.products.slug, ANAGEN.slug));
     assert.equal((await route.POST(request(payload({ quantity: 3 })))).status, 409);
   }
   assert.equal((await anagenOrders()).length, 0); assert.equal(calls.length, 0);
@@ -308,7 +308,7 @@ test("Anagen form renders optional WhatsApp, simplified fields and all Nigerian 
   assert.doesNotMatch(html, /name="availabilityDay"/);
   assert.match(html, /Include your town or city here/); assert.match(html, /Leave blank to use your delivery number/); assert.match(html, /data-anagen-whatsapp-support/); assert.doesNotMatch(html, /Have a question before ordering/);
   assert.match(html, /FCT — Abuja/); assert.match(html, /value="LA"/); assert.match(html, /value="ZA"/);
-  assert.match(html, /₦11,200/); assert.match(html, /₦19,500/); assert.match(html, /₦26,000/);
+  assert.match(html, /₦10,500/); assert.match(html, /₦19,500/); assert.match(html, /₦26,000/);
   assert.match(html, /wa\.me\/2348000000000/); assert.doesNotMatch(html, /2347032161983|1023272507453983|process_order\.php/);
   const unavailable = renderToStaticMarkup(React.createElement(AnagenOrderForm, { stock: 0, supportPhone: "", states: anagenStates }));
   assert.match(unavailable, /currently unavailable/); assert.match(unavailable, /fieldset disabled/);
@@ -317,7 +317,7 @@ test("Anagen form renders optional WhatsApp, simplified fields and all Nigerian 
 
 test("Anagen sachet promo offers use exact authoritative prices and regular-price savings", () => {
   assert.deepEqual(ANAGEN.bundles.map(b => [b.label, b.totalKobo, b.regularKobo, b.savingKobo]), [
-    ["1 sachet", 1120000, 1650000, 530000], ["2 sachets", 1950000, 2240000, 290000], ["3 sachets", 2600000, 3360000, 760000],
+    ["1 sachet", 1050000, 1650000, 600000], ["2 sachets", 1950000, 2240000, 290000], ["3 sachets", 2600000, 3360000, 760000],
   ]);
   for (const b of ANAGEN.bundles) assert.equal(b.regularKobo - b.totalKobo, b.savingKobo);
 });

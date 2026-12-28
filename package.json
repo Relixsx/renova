@@ -9,6 +9,7 @@
     "install:ci": "bash scripts/install-ci.sh",
     "dev": "next dev --hostname 0.0.0.0 --port 5173",
     "build": "next build --webpack",
+    "prestart": "node scripts/sync-anagen-price-20261228.mjs",
     "start": "next start --hostname 0.0.0.0 --port ${PORT:-10000}",
     "test": "npm run test:selligate && npm run test:whatsapp && npm run test:migration && npm run verify:cumulative && npm run build && npm run test:production",
     "test:whatsapp": "node scripts/test-whatsapp.mjs",

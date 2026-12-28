@@ -14,7 +14,7 @@ type LandingPath = "/anagen" | "/anagen2";
 export function anagenLandingMetadata(path: LandingPath): Metadata {
   return {
   title: "Anagen Hair Reviver",
-  description: "Discover Anagen herbal hair treatment at Renova. One large sachet per unit, with an application guide. From ₦11,200 with free doorstep delivery and payment on delivery.",
+  description: "Discover Anagen herbal hair treatment at Renova. One large sachet per unit, with an application guide. From ₦10,500 with free doorstep delivery and payment on delivery.",
   alternates: { canonical: path },
   openGraph: { title: "Anagen Hair Reviver | Renova", description: "Choose your Anagen sachets. Free doorstep delivery and payment on delivery.", url: path, type: "website", images: [{ url: absoluteUrl("/anagen/product-studio.webp"), alt: "Anagen Hair Reviver silver pouch on white" }] },
   twitter: { card: "summary_large_image", title: "Anagen Hair Reviver | Renova", description: "Herbal hair care, delivered by Renova.", images: [absoluteUrl("/anagen/product-studio.webp")] },
@@ -53,9 +53,9 @@ const benefits = [
 export function AnagenLandingPage({ variant, path }: { variant: "gold" | "lime"; path: LandingPath }) {
   const showSupportingSections = path !== "/anagen";
   const supportPhone = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
-  const jsonLd = { "@context": "https://schema.org", "@type": "Product", name: ANAGEN.name, sku: ANAGEN.sku, brand: { "@type": "Brand", name: "Anagen" }, description: "Herbal hair-care blend; one large sachet per unit with an application guide.", image: [absoluteUrl("/anagen/product-studio.webp"), absoluteUrl("/anagen/ari.jpg")], offers: { "@type": "Offer", url: absoluteUrl(path), price: "11200.00", priceCurrency: "NGN" } };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Product", name: ANAGEN.name, sku: ANAGEN.sku, brand: { "@type": "Brand", name: "Anagen" }, description: "Herbal hair-care blend; one large sachet per unit with an application guide.", image: [absoluteUrl("/anagen/product-studio.webp"), absoluteUrl("/anagen/ari.jpg")], offers: { "@type": "Offer", url: absoluteUrl(path), price: "10500.00", priceCurrency: "NGN" } };
   return <main className={`${styles.page}${variant === "lime" ? ` ${styles.limeTheme}` : ""}`} data-anagen-theme={variant}>
-    <ProductMetaTracker slug={ANAGEN.slug} name={ANAGEN.name} value={11200} />
+    <ProductMetaTracker slug={ANAGEN.slug} name={ANAGEN.name} value={10500} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <div className={styles.announcement}><Icon name="truck" /><span><strong>TODAY / <span className={styles.deliveryHeadline}>24-HOUR DELIVERY</span></strong><small>State capitals · subject to address &amp; dispatch confirmation</small></span></div>
     <header className={styles.navigation}><div className={styles.container}><Link className={styles.wordmark} href={path}>Ana<span>gen</span><small>Available at Renova</small></Link><nav aria-label="Anagen navigation"><Link href="/shop" className={styles.storeLink}>Visit Renova <Icon name="arrow" /></Link><a href="#order-form" className={styles.button}>Order now</a></nav></div></header>
@@ -67,7 +67,7 @@ export function AnagenLandingPage({ variant, path }: { variant: "gold" | "lime";
       <p className={styles.heroCopy}>Give your hair a fresh start with Anagen — a potent mix of traditional herbs in solid form. Mix it directly with your preferred hair cream or oil.</p>
       <div className={styles.heroIngredients}><strong>Pure herbal hair food. No water or fillers.</strong><p>🌱 Fenugreek &amp; amla for stronger, fuller-looking hair</p><p>🌿 Rosemary &amp; moringa for your scalp-care routine</p><small>A concentrated blend. A little goes a long way.</small></div>
       <div className={styles.heroPurchase}>
-        <AnagenBundleLink packs={1} className={styles.heroButton}>Get yours today — ₦11,200 <Icon name="arrow" /></AnagenBundleLink><div className={styles.heroTrust}><span><Icon name="check" /> Pay on delivery</span><span><Icon name="check" /> Free doorstep shipping</span></div>
+        <AnagenBundleLink packs={1} className={styles.heroButton}>Get yours today — ₦10,500 <Icon name="arrow" /></AnagenBundleLink><div className={styles.heroTrust}><span><Icon name="check" /> Pay on delivery</span><span><Icon name="check" /> Free doorstep shipping</span></div>
       </div>
     </div></section>
 
