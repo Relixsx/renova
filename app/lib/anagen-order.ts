@@ -38,7 +38,6 @@ export function validateAnagenOrder(input: unknown) {
   const funnel: "anagen3" | undefined = payload.funnel === "anagen3" ? "anagen3" : undefined;
   if (payload.website) throw new AnagenOrderError("Your order could not be submitted.");
   if (payload.offerVersion !== ANAGEN.version) throw new AnagenOrderError("Refresh this page to review the current Anagen offer.", 409);
-  if (payload.customerConfirmedDeliveryCommitment !== true) throw new AnagenOrderError("Confirm that you intend to receive and pay for this order.");
   const key = text(payload.idempotencyKey, "order reference", 36);
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(key)) throw new AnagenOrderError("Refresh the page and try your order again.");
   const bundle = ANAGEN.bundles.find((item) => item.packs === payload.quantity);

@@ -62,7 +62,7 @@ beforeEach(async () => {
 after(async () => { globalThis.fetch = originalFetch; delete globalThis[Symbol.for("renova-whatsapp-test-db")]; await pg.close(); });
 
 function payload(overrides = {}) {
-  return { offerVersion: ANAGEN.version, idempotencyKey: crypto.randomUUID(), quantity: 1, customerConfirmedDeliveryCommitment: true, whatsappNoticeVersion: "checkout-v3", website: "", details: { fullName: "Amina Example", phone: "08000000000", whatsappPhone: "08000000001", alternativePhone: "08000000002", email: "", streetAddress: "12 Example Street", cityTown: "Ikeja", stateCode: "LA", lga: "Ikeja", availabilityDay: "Tomorrow" }, ...overrides };
+  return { offerVersion: ANAGEN.version, idempotencyKey: crypto.randomUUID(), quantity: 1, whatsappNoticeVersion: "checkout-v3", website: "", details: { fullName: "Amina Example", phone: "08000000000", whatsappPhone: "08000000001", alternativePhone: "08000000002", email: "", streetAddress: "12 Example Street", cityTown: "Ikeja", stateCode: "LA", lga: "Ikeja", availabilityDay: "Tomorrow" }, ...overrides };
 }
 const request = (value, headers = {}) => new Request("https://renova.example.invalid/api/anagen/order", { method: "POST", headers: { "content-type": "application/json", origin: "https://renova.example.invalid", ...headers }, body: typeof value === "string" ? value : JSON.stringify(value) });
 const anagenOrders = () => db.select().from(schema.orders).where(eq(schema.orders.paymentMethod, "cash_on_delivery"));
@@ -204,7 +204,7 @@ test("public Anagen availability returns at most three eligible packs and checks
   assert.equal((await anagenOrders()).length, 0);
 });
 
-test("Anagen validation rejects missing WhatsApp, unagreed orders, invalid quantities and malformed input before saving", async () => {
+test("Anagen validation rejects missing WhatsApp, invalid quantities and malformed input before saving", async () => {
   const valid = payload();
   const invalid = [
     { ...valid, details: { ...valid.details, whatsappPhone: "" } },
@@ -213,7 +213,6 @@ test("Anagen validation rejects missing WhatsApp, unagreed orders, invalid quant
     { ...valid, details: { ...valid.details, availabilityDay: "Yesterday" } },
     { ...valid, details: { ...valid.details, streetAddress: "" } },
     { ...valid, details: { ...valid.details, cityTown: { invalid: true } } },
-    { ...valid, customerConfirmedDeliveryCommitment: false },
     { ...valid, quantity: 0 }, { ...valid, quantity: 4 }, { ...valid, quantity: 1.5 }, { ...valid, quantity: "3" },
     { ...valid, idempotencyKey: "123" }, { ...valid, whatsappNoticeVersion: "unchecked" },
     { ...valid, website: "spam.example" },
@@ -305,7 +304,7 @@ test("Anagen form renders optional WhatsApp, simplified fields and all Nigerian 
   assert.doesNotMatch(html, /<input(?=[^>]*name="email")(?=[^>]*required)[^>]*>/); assert.doesNotMatch(html, /Reply STOP/);
   assert.doesNotMatch(html, /name="(?:alternativePhone|cityTown)"/);
   assert.doesNotMatch(html, /<select(?=[^>]*name="lga")(?=[^>]*required)[^>]*>/);
-  assert.doesNotMatch(html, /name="availabilityDay"/);
+  assert.doesNotMatch(html, /name="(?:availabilityDay|commitment)"|I confirm that I intend to receive this order/);
   assert.match(html, /Include your town or city here/); assert.match(html, /Leave blank to use your delivery number/); assert.match(html, /data-anagen-whatsapp-support/); assert.doesNotMatch(html, /Have a question before ordering/);
   assert.match(html, /FCT — Abuja/); assert.match(html, /value="LA"/); assert.match(html, /value="ZA"/);
   assert.match(html, /₦10,500/); assert.match(html, /₦19,500/); assert.match(html, /₦26,000/);
@@ -323,8 +322,9 @@ test("Anagen sachet promo offers use exact authoritative prices and regular-pric
 });
 
 
-test("simplified Anagen checkout accepts no email, delivery day, LGA or WhatsApp number and uses delivery phone for updates", async () => {
+test("simplified Anagen checkout accepts no commitment checkbox, email, delivery day, LGA or WhatsApp number and uses delivery phone for updates", async () => {
   const value = payload({ funnel: "anagen3", whatsappNoticeVersion: "anagen-checkout-v1" });
+  assert.ok(!Object.hasOwn(value, "customerConfirmedDeliveryCommitment"));
   for (const field of ["email", "availabilityDay", "lga", "whatsappPhone", "alternativePhone", "cityTown"]) delete value.details[field];
   assert.equal((await route.POST(request(value))).status, 201);
   const [order] = await anagenOrders();

@@ -112,7 +112,6 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
         body: JSON.stringify({
           offerVersion: ANAGEN.version, idempotencyKey: pendingKey.current, quantity,
           ...(funnel ? { funnel, campaign: currentAnagenCampaign() } : {}),
-          customerConfirmedDeliveryCommitment: fields.get("commitment") === "yes",
           whatsappNoticeVersion: ANAGEN_WHATSAPP_NOTICE_VERSION, website: fields.get("website"),
           details: Object.fromEntries(["fullName", "phone", "whatsappPhone", "streetAddress", "stateCode", "lga"].map((name) => [name, String(fields.get(name) ?? "")])),
         }),
@@ -163,7 +162,7 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
       invalidReported.current = true;
       requestAnimationFrame(() => { invalidReported.current = false; });
       const field = (event.target as HTMLInputElement).name;
-      const checkoutFields = ["fullName", "phone", "whatsappPhone", "streetAddress", "stateCode", "lga", "commitment"];
+      const checkoutFields = ["fullName", "phone", "whatsappPhone", "streetAddress", "stateCode", "lga"];
       if (checkoutFields.includes(field)) {
         try { trackAnagen3("AnagenOrderValidationError", { field, reason: "invalid_input" }); } catch { /* Analytics is optional. */ }
       }
@@ -187,7 +186,6 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
           selectAnagenPackage(packs, funnel);
         }}>{ANAGEN.bundles.map((offer) => <option key={offer.packs} value={offer.packs} disabled={typeof stock === "number" && stock < offer.packs}>{offer.label} — {money(offer.totalKobo)}{offer.savingKobo ? ` (save ${money(offer.savingKobo)})` : ""}</option>)}</select></label>
         <div className={styles.orderTotal} data-order-total={funnel} aria-live={funnel ? "polite" : undefined}><span>{bundle.label} of Anagen <small>Application guide included</small></span><strong>{money(bundle.totalKobo)}</strong><span>Doorstep delivery</span><b>FREE</b><span className={styles.totalLabel}>Pay on delivery</span><strong>{money(bundle.totalKobo)}</strong></div>
-        <label className={styles.agreement} htmlFor="anagen-commitment"><input id="anagen-commitment" name="commitment" type="checkbox" value="yes" required /><span>I confirm that I intend to receive this order and pay {money(bundle.totalKobo)} on delivery.</span></label>
         <p className={styles.updatesNotice}>By placing this order, you request confirmation and daily delivery updates on WhatsApp using your WhatsApp number, or your delivery number if left blank. <Link href="/privacy">Privacy policy</Link>.</p>
         <div className={styles.honeypot} aria-hidden="true"><label htmlFor="anagen-website">Website<input id="anagen-website" name="website" tabIndex={-1} autoComplete="off" /></label></div>
         {funnel && typeof stock === "number" && stock > 0 && stock < quantity && <p className={styles.formNotice} role="status">This quantity is currently unavailable. Choose an available quantity.</p>}
