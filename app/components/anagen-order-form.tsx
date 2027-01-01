@@ -204,7 +204,7 @@ export function AnagenOrderForm({ stock, supportPhone, funnel, states }: {
 
 function FloatingAnagenWhatsApp({ supportPhone }: { supportPhone: string }) {
   if (!supportPhone) return null;
-  return <a className={styles.floatingWhatsApp} data-anagen-whatsapp-support href={`https://wa.me/${supportPhone}?text=${encodeURIComponent("Hello Renova, I have a question about Anagen.")}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with Renova on WhatsApp" title="Chat with Renova on WhatsApp">
+  return <a className={styles.floatingWhatsApp} data-anagen-whatsapp-support href={`https://wa.me/${supportPhone}?text=${encodeURIComponent("Hello Renova, I want to place an order for an Anagen Hair Reviver product.")}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with Renova on WhatsApp" title="Chat with Renova on WhatsApp">
     <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.4-1.4A9.8 9.8 0 1 0 12 2zm0 1.9a7.9 7.9 0 1 1-4 14.8l-.3-.2-3 .8.8-2.9-.2-.3A7.9 7.9 0 0 1 12 3.9zm-3 3.4c-.3 0-.6.1-.8.4-.3.3-1 1-1 2.2 0 1.3 1 2.7 1.1 2.9.2.2 1.9 3 4.7 4.1.7.3 1.1.4 1.5.5.6.2 1.1.1 1.5 0 .5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3l-1.7-.8c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1a6.3 6.3 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.3 0-.4.1-.6l.5-.5.2-.4c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.5-.6-.5H9z" /></svg>
   </a>;
 }
