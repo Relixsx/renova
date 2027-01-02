@@ -34,6 +34,24 @@
   white-space: nowrap;
 }
 
+.copyDetails { display: grid; gap: 4px; margin-top: 8px; }
+.copyButton {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #b4d5bd;
+  border-radius: 7px;
+  background: #edf8ef;
+  color: #215331;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  text-align: left;
+}
+.copyButton:hover { background: #dfefe3; }
+.copyStatus { color: #215331; font-size: 11px; font-weight: 600; }
+.copyStatus:empty { display: none; }
+.copyDetails textarea { width: 100%; padding: 7px; font: 12px/1.5 Arial, sans-serif; }
+
 @media (max-width: 720px) {
   .controls {
     width: 100%;

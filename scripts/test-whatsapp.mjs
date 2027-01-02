@@ -32,6 +32,7 @@ try {
   await mkdir(join(output, "app/lib"), { recursive: true });
   await writeFile(join(output, "app/lib/anagen-offer.mjs"), await readFile(join(root, "app/lib/anagen-offer.mjs"), "utf8"));
   await writeFile(join(output, "app/lib/owner-order-email.mjs"), await readFile(join(root, "app/lib/owner-order-email.mjs"), "utf8"));
+  await writeFile(join(output, "app/lib/order-dispatch-summary.mjs"), await readFile(join(root, "app/lib/order-dispatch-summary.mjs"), "utf8"));
   // Substitute database/catalogue fixtures and owner identity; run production checkout, queue, SQL,
   // formatting, payment hooks and webhook handlers with blocked provider calls.
   await writeFile(join(output, "db/index.mjs"), 'export function getDb() { return globalThis[Symbol.for("renova-whatsapp-test-db")]; }\n');

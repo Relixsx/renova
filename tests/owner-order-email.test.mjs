@@ -1,9 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildOwnerOrderEmail, sendOwnerOrderEmail, ownerOrderEmailStatus, OWNER_ORDER_EMAIL } from '../app/lib/owner-order-email.mjs';
+import { buildDispatchSummary } from '../app/lib/order-dispatch-summary.mjs';
 
 const env={RESEND_API_KEY:'fixture-key-never-sent',RESEND_FROM_EMAIL:'Renova <orders@example.invalid>'};
 const order={orderNumber:'REN-ANA-EMAIL-FIXTURE',trackingNumber:'REN-ANA-EMAIL-FIXTURE',customerName:'Amina Example',customerEmail:'',customerPhone:'08000000000',whatsappPhone:'2348000000001',paymentMethod:'cash_on_delivery',paymentStatus:'payment_due_on_delivery',totalKobo:2860000,itemsJson:JSON.stringify([{name:'Anagen — 3 packs',quantity:1,packQuantity:3,variant:'6 sachets'}]),addressJson:JSON.stringify({streetAddress:'12 Example Street',cityTown:'Ikeja',lga:'Ikeja',state:'Lagos',alternativePhone:'08000000002',availabilityDay:'Tomorrow'}),estimatedDelivery:'1–2 working days',createdAt:'2026-11-16T17:00:00.000Z'};
+
+test('dispatch summary shows the physical sachet quantity and stored amount in one contiguous block', () => {
+ for (const [packs, totalKobo] of [[1, 1050000], [2, 1950000], [3, 2600000]]) {
+  const variant = `${packs} ${packs === 1 ? 'sachet' : 'sachets'}`;
+  const fixture = {...order, totalKobo, itemsJson: JSON.stringify([{ slug: 'anagen', name: `Anagen Organic Hair Growth Treatment — ${variant}`, quantity: 1, packQuantity: packs, variant }])};
+  const summary = buildDispatchSummary(fixture);
+  assert.equal(summary, [
+   'Customer: Amina Example', `Amount (pay on delivery): ₦${(totalKobo / 100).toLocaleString('en-NG')}`,
+   'Delivery phone: 08000000000', 'WhatsApp no: 2348000000001', '',
+   'Product: Anagen Hair Reviver', `Quantity: ${variant}`, '',
+   'Delivery address: 12 Example Street, Ikeja, Ikeja, Lagos', 'Delivery estimate: 1–2 working days',
+  ].join('\n'));
+  const email = buildOwnerOrderEmail(fixture, env);
+  assert.ok(email.text.includes(summary));
+  assert.ok(email.html.includes(summary));
+  assert.match(email.html, /\/admin\/orders\?order=REN-ANA-EMAIL-FIXTURE#orders/);
+  assert.ok(email.text.includes('COMPLETE ORDER DETAILS'));
+ }
+});
+
+test('dispatch summary preserves older bundle counts and marks paid or absent information accurately', () => {
+ assert.match(buildDispatchSummary(order), /Quantity: 3 packs \(6 sachets\)/);
+ const summary = buildDispatchSummary({...order, whatsappPhone: null, paymentMethod: 'paystack', paymentStatus: 'paid', itemsJson: JSON.stringify([{name:'Fan',quantity:2},{name:'Phone',quantity:1}])});
+ assert.match(summary, /Amount \(paid\): ₦28,600/);
+ assert.match(summary, /WhatsApp no: Not provided/);
+ assert.match(summary, /Product: Fan\nQuantity: 2\nProduct: Phone\nQuantity: 1/);
+});
 
 test('the owner alert goes to the requested Gmail and includes the saved Anagen bundle, exact total and full delivery details',()=>{
  const message=buildOwnerOrderEmail(order,env);

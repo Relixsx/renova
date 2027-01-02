@@ -17,6 +17,8 @@ import {
 } from "../lib/catalog";
 import { FlexiblePageEditor } from "./flexible-page-editor";
 import exportStyles from "./order-export-controls.module.css";
+import { CopyOrderDetails } from "./copy-order-details";
+import { buildDispatchSummary } from "../lib/order-dispatch-summary.mjs";
 import { CustomerReminderBot } from "./customer-reminder-bot";
 import { AIProductAssistant } from "./ai-product-assistant";
 import type {
@@ -37,6 +39,7 @@ type AdminOrder = {
   paymentMethod?: string;
   status: string;
   totalKobo: number;
+  itemsJson: string;
   estimatedDelivery?: string | null;
   addressJson?: string | null;
   createdAt: string;
@@ -315,6 +318,7 @@ export function AdminCatalogue({
   ownerName,
   activeSection = "overview",
   initialCategory = "all",
+  initialOrderNumber,
 }: {
   initialProducts: Product[];
   initialReviews: Review[];
@@ -323,10 +327,15 @@ export function AdminCatalogue({
   ownerName: string;
   activeSection?: AdminSection;
   initialCategory?: string;
+  initialOrderNumber?: string;
 }) {
   const [products, setProducts] = useState(initialProducts);
   const [reviews, setReviews] = useState(initialReviews);
   const [orderRows, setOrderRows] = useState(initialOrders);
+  const requestedOrder = initialOrderNumber ? orderRows.find((order) => order.orderNumber === initialOrderNumber) : undefined;
+  const recentOrders = requestedOrder
+    ? [requestedOrder, ...orderRows.filter((order) => order.id !== requestedOrder.id).slice(0, 19)]
+    : orderRows.slice(0, 20);
   const [form, setForm] = useState(emptyForm);
   const [landingPage, setLandingPage] = useState<FlexibleProductPageConfig>(
     () => defaultFlexibleProductPage(),
@@ -1314,9 +1323,13 @@ export function AdminCatalogue({
                 <span>Date</span>
                 <span>Fulfilment</span>
               </div>
-              {orderRows.slice(0, 20).map((order) => (
+              {recentOrders.map((order) => (
                 <article key={order.id}>
-                  <b data-label="Order">{order.orderNumber}<a className="admin-whatsapp-order-link" href={`/admin/reminders#whatsapp-order-${order.id}`}>WhatsApp notifications →</a></b>
+                  <div data-label="Order">
+                    <b>{order.orderNumber}</b>
+                    <a className="admin-whatsapp-order-link" href={`/admin/reminders#whatsapp-order-${order.id}`}>WhatsApp notifications →</a>
+                    <CopyOrderDetails summary={buildDispatchSummary(order)} />
+                  </div>
                   <span data-label="Customer">{order.customerName}</span>
                   <span data-label="Total">{formatNaira(order.totalKobo)}</span>
                   <i data-label="Payment">

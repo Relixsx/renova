@@ -10,9 +10,11 @@ import {
 export async function AdminWorkspace({
   section,
   category = "all",
+  initialOrderNumber,
 }: {
   section: AdminSection;
   category?: string;
+  initialOrderNumber?: string;
 }) {
   const { user, authorised } = await requireOwnerPage();
   if (!authorised) {
@@ -47,6 +49,7 @@ export async function AdminWorkspace({
       ownerName={user.name || "Lateef"}
       activeSection={section}
       initialCategory={category}
+      initialOrderNumber={initialOrderNumber}
     />
   );
 }

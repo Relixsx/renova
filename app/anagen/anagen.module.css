@@ -240,9 +240,26 @@
 .hero { background-color: #FFD700; background-image: linear-gradient(112deg, #FFD700 0%, #FFF0A0 48%, #FFD700 100%); }
 .button, .submitButton { background: var(--gold-fill); border-color: #FFD700; color: #242424; box-shadow: inset 0 1px 0 #ffffffd9, 0 0 12px #ffd70055; }
 .button:hover, .submitButton:hover { background: linear-gradient(115deg, #FFD700 0%, #FFF4C5 48%, #FFD700 100%); }
-.heroButton, .submitButton { position: relative; isolation: isolate; overflow: hidden; animation: radiantGoldGlow 2s ease-in-out infinite; }
+.heroButton, .submitButton { position: relative; isolation: isolate; overflow: hidden; }
+.heroButton { animation: radiantGoldGlow 2s ease-in-out infinite; }
 .heroButton { --shine-strength: .14; }
-.submitButton { --shine-strength: .85; }
+.submitButton {
+  --shine-strength: .45;
+  --purchase-glow: #ffd700c9;
+  --purchase-halo: #ffcb0055;
+  min-height: 64px;
+  font-size: 18px;
+  font-weight: 820;
+  line-height: 1.3;
+  box-shadow: inset 0 1px 0 #fff9, 0 0 12px var(--purchase-glow), 0 0 24px var(--purchase-halo);
+}
+.submitButton:not(:disabled) { animation: purchaseGlow 3s ease-in-out infinite; }
+.submitButton:disabled { box-shadow: none; }
+.submitButton:disabled::after { display: none; }
+@keyframes purchaseGlow {
+  0%, 100% { box-shadow: inset 0 1px 0 #fff9, 0 0 12px var(--purchase-glow), 0 0 24px var(--purchase-halo); }
+  50% { box-shadow: inset 0 1px 0 #fffd, 0 0 20px var(--purchase-glow), 0 0 36px var(--purchase-halo); }
+}
 .heroButton::after, .submitButton::after { content: ""; position: absolute; inset: -60% auto -60% 0; width: 35%; background: linear-gradient(90deg, transparent, #fff4c5 32%, #fff 50%, #fff4c5 68%, transparent); opacity: var(--shine-strength); transform: translateX(-250%) skewX(-22deg); animation: shimmerGoldSweep 2.8s ease-in-out infinite; pointer-events: none; }
 .heroButton:hover { background: #171717; border-color: #171717; }
 .secondaryButton { background: #fff; color: #414141; border-color: #FFD700; }
@@ -253,7 +270,11 @@
 .availability input { accent-color: #242424; }
 @keyframes radiantGoldGlow { 0%, 100% { box-shadow: inset 0 1px 0 #ffffffb3, 0 0 10px #ffd70099, 0 0 22px #ffd70055; } 50% { box-shadow: inset 0 1px 0 #fff, 0 0 18px #ffd700dd, 0 0 34px #ffd70088; } }
 @keyframes shimmerGoldSweep { 0%, 12% { transform: translateX(-250%) skewX(-22deg); } 64%, 100% { transform: translateX(450%) skewX(-22deg); } }
-@media (prefers-reduced-motion: reduce) { .heroButton, .submitButton { animation: none; box-shadow: inset 0 1px 0 #ffffffb3, 0 0 12px #ffd70080; } .heroButton::after, .submitButton::after { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .heroButton, .submitButton:not(:disabled) { animation: none; }
+  .heroButton { box-shadow: inset 0 1px 0 #ffffffb3, 0 0 12px #ffd70080; }
+  .heroButton::after, .submitButton::after { animation: none; display: none; }
+}
 
 /* Neutral comparison frames: photographs are unchanged and retain their order. */
 .galleryCard { background: #fff; color: #111; }
@@ -263,6 +284,7 @@
 .limeTheme .hero { background-color: #7FFF00; background-image: linear-gradient(112deg, #7FFF00 0%, #D1FFAE 48%, #7FFF00 100%); }
 .limeTheme .wordmark > span { color: #7FFF00; }
 .limeTheme .button, .limeTheme .submitButton, .limeTheme .secondaryButton, .limeTheme .galleryToolbar button { border-color: #7FFF00; }
+.limeTheme .submitButton { --purchase-glow: #80e800bf; --purchase-halo: #80ff0059; }
 .limeTheme .button:hover, .limeTheme .submitButton:hover { background: linear-gradient(115deg, #7FFF00 0%, #E5FFD1 48%, #7FFF00 100%); }
 .limeTheme .yellowLabel, .limeTheme .packageLabel { background: #7FFF00; }
 .limeTheme .packageGrid article.featuredPackage { border-color: #7FFF00; box-shadow: 0 0 0 1px #7fff0040; }
@@ -281,7 +303,7 @@
 @media (max-width: 350px) { .announcement { gap: 9px; padding: 12px; } .announcement > svg { width: 26px; height: 26px; flex-basis: 26px; } .announcement strong { font-size: 10px; column-gap: 7px; } .announcement .deliveryHeadline { font-size: 20px; } .announcement small { font-size: 10px; } }
 
 /* Support remains available without competing with the checkout button. */
-.floatingWhatsApp { position: fixed; z-index: 40; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #128c4a; border: 2px solid #fff; box-shadow: 0 4px 18px #0003; text-decoration: none; }
-.floatingWhatsApp:hover { background: #087c3d; color: #fff; }
+.floatingWhatsApp { position: fixed; z-index: 40; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #486657; border: 1px solid #dce4df; box-shadow: 0 2px 6px #0001; text-decoration: none; }
+.floatingWhatsApp:hover { background: #365243; color: #fff; }
 .floatingWhatsApp:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
 @media (max-width: 850px) { .floatingWhatsApp { right: max(10px, env(safe-area-inset-right)); bottom: calc(80px + env(safe-area-inset-bottom)); width: 46px; height: 46px; } .floatingWhatsApp svg { width: 26px; height: 26px; } }
