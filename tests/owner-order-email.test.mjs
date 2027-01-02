@@ -20,7 +20,9 @@ test('dispatch summary shows the physical sachet quantity and stored amount in o
   const email = buildOwnerOrderEmail(fixture, env);
   assert.ok(email.text.includes(summary));
   assert.ok(email.html.includes(summary));
-  assert.match(email.html, /\/admin\/orders\?order=REN-ANA-EMAIL-FIXTURE#orders/);
+  assert.match(email.html, /Copy dispatch details<\/h2><pre[^>]*user-select:all/);
+  assert.doesNotMatch(email.html, /<a\b|Open &amp; copy|\/admin\/orders/);
+  assert.doesNotMatch(email.text, /Copy in Renova Admin|\/admin\/orders/);
   assert.ok(email.text.includes('COMPLETE ORDER DETAILS'));
  }
 });
